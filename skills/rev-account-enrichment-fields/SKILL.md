@@ -1,9 +1,9 @@
 ---
-name: lps-account-enrichment-fields
-description: "Enrich an account list for one company with the basics (location, employees, tech stack) plus 10 fields chosen from that company's own ICP, including fields that rule accounts out. Always pulls the ICP first, from the company's website and its Sumble profile. Produces a Sumble × {company} page with one Account enrichment box, plus a CSV with the original columns kept. Run together with lps-account-brief, it appears as a box and tab in the brief. Use whenever someone sends or pushes an account list (CSV or Sumble list) with the company it is for and its website, or asks to enrich this list for {company}, pick enrichment fields for their ICP, add an enrichment box to my brief, or find disqualifiers on this list."
+name: rev-account-enrichment-fields
+description: "Enrich an account list for one company with the basics (location, employees, tech stack) plus 10 fields chosen from that company's own ICP, including fields that rule accounts out. Always pulls the ICP first, from the company's website and its Sumble profile. Produces a Sumble × {company} page with one Account enrichment box, plus a CSV with the original columns kept. Run together with rev-account-brief, it appears as a box and tab in the brief. Use whenever someone sends or pushes an account list (CSV or Sumble list) with the company it is for and its website, or asks to enrich this list for {company}, pick enrichment fields for their ICP, add an enrichment box to my brief, or find disqualifiers on this list."
 ---
 
-# LPS account enrichment fields
+# Rev account enrichment fields
 
 Input: an **account list**, the **company it is for**, and that company's **website**.
 Output: a page, **Sumble × {company}**, with one box (Account enrichment), and a CSV.
@@ -133,7 +133,7 @@ the list name and leave out `--inputs`, so companies that were never run don't s
 
 ## Step 7: Deliver
 
-**With the account brief.** If the user is also running `lps-account-brief`, or
+**With the account brief.** If the user is also running `rev-account-brief`, or
 `sumble_brief/{slug}/sumble-brief.html` exists, put the box in the brief:
 
 - **Brief not built yet:** nothing more to do. Its build finds
@@ -142,7 +142,7 @@ the list name and leave out `--inputs`, so companies that were never run don't s
   ```bash
   python3 {brief_skill_dir}/scripts/brief.py attach --page sumble_brief/{slug}/sumble-brief.html
   ```
-  It needs `lps-account-brief` 1.3.0 or later. If `attach` isn't there, ask the user to
+  It needs `rev-account-brief` 1.3.0 or later. If `attach` isn't there, ask the user to
   update that skill.
 
 Publish the brief again with `account-enrichment.html` beside it.

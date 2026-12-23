@@ -1,13 +1,13 @@
 {
-  "name": "lps-account-enrichment-fields",
+  "name": "rev-account-enrichment-fields",
   "owner": {
     "name": "Lea Saleski"
   },
   "plugins": [
     {
-      "name": "lps-account-enrichment-fields",
-      "source": "./skills/lps-account-enrichment-fields",
-      "description": "Enrich an account list for one company with location, employees and tech stack, plus 10 fields chosen from that company's own ICP, including fields that rule accounts out. Send a list, the company and its website. Get a one-box page and a CSV. Run with lps-account-brief, it appears as a box in the brief."
+      "name": "rev-account-enrichment-fields",
+      "source": "./skills/rev-account-enrichment-fields",
+      "description": "Enrich an account list for one company with location, employees and tech stack, plus 10 fields chosen from that company's own ICP, including fields that rule accounts out. Send a list, the company and its website. Get a one-box page and a CSV. Run with rev-account-brief, it appears as a box in the brief."
     }
   ]
 }

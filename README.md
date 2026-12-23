@@ -1,12 +1,12 @@
-# LPS account enrichment fields
+# Rev account enrichment fields
 
-See [skills/lps-account-enrichment-fields/README.md](skills/lps-account-enrichment-fields/README.md).
+See [skills/rev-account-enrichment-fields/README.md](skills/rev-account-enrichment-fields/README.md).
 
 ## Install in Claude Code
 
 ```
-/plugin marketplace add leasaleski/lps-account-enrichment-fields
-/plugin install lps-account-enrichment-fields@lps-account-enrichment-fields
+/plugin marketplace add leasaleski/rev-account-enrichment-fields
+/plugin install rev-account-enrichment-fields@rev-account-enrichment-fields
 ```
 
-Then type `/lps-account-enrichment-fields`.
+Then type `/rev-account-enrichment-fields`.
