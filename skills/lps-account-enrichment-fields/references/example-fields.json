@@ -1,0 +1,230 @@
+{
+ "company": "Acme Data",
+ "website": "https://www.acme-data.example",
+ "list_name": "Example list",
+ "icp": {
+  "summary": "Acme Data (a fictional company) sells managed data pipelines to companies with 500 or more employees that run Snowflake on AWS. Buyers are heads of data engineering replacing legacy ETL.",
+  "sources": [
+   {
+    "label": "Acme Data homepage",
+    "url": "https://www.acme-data.example/"
+   },
+   {
+    "label": "Acme Data profile in Sumble",
+    "url": "https://sumble.com/account/alert-prompts"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "key": "snowflake",
+   "label": "Snowflake in use",
+   "group": "fit",
+   "format": "int",
+   "why": "The product runs inside Snowflake, so no Snowflake means no deal yet.",
+   "icp_line": "Requires a cloud warehouse",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Job posts in 12 months naming Snowflake",
+   "inputs": {
+    "n": {
+     "type": "technology",
+     "term": "snowflake",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 5",
+   "strong_label": "5 or more posts"
+  },
+  {
+   "key": "legacy_etl",
+   "label": "Legacy ETL to replace",
+   "group": "fit",
+   "format": "int",
+   "why": "Informatica and SSIS estates are the main take-out.",
+   "icp_line": "We replace legacy ETL",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Posts naming Informatica, SSIS or Talend",
+   "inputs": {
+    "n": {
+     "type": "advanced_query",
+     "term": "technology IN ('informatica','ssis','talend')",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 5",
+   "strong_label": "5 or more posts"
+  },
+  {
+   "key": "migration",
+   "label": "Warehouse migration under way",
+   "group": "timing",
+   "format": "int",
+   "why": "Pipelines are rebuilt during a move off Teradata or Oracle.",
+   "icp_line": "Deals start with a migration",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Posts naming Teradata or Netezza",
+   "inputs": {
+    "n": {
+     "type": "advanced_query",
+     "term": "technology IN ('teradata','netezza')",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 3",
+   "strong_label": "3 or more posts"
+  },
+  {
+   "key": "dbt",
+   "label": "Modern transformation layer",
+   "group": "fit",
+   "format": "int",
+   "why": "Teams on dbt adopt fastest.",
+   "icp_line": "Works alongside dbt",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Posts naming dbt",
+   "inputs": {
+    "n": {
+     "type": "technology",
+     "term": "dbt",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 3",
+   "strong_label": "3 or more posts"
+  },
+  {
+   "key": "data_team",
+   "label": "Data engineers",
+   "group": "fit",
+   "format": "int",
+   "why": "The buyer runs a team of at least 10.",
+   "icp_line": "Sold to heads of data engineering",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Data engineers Sumble sees",
+   "inputs": {
+    "n": {
+     "type": "job_function",
+     "term": "Data Engineer",
+     "metric": "people_count"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 10",
+   "strong_label": "10 or more people"
+  },
+  {
+   "key": "data_growth",
+   "label": "Data team growth",
+   "group": "timing",
+   "format": "growth",
+   "why": "A growing team is short on pipeline capacity.",
+   "icp_line": "Deals start when the team is hiring",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Data engineers, change over 12 months",
+   "inputs": {
+    "g": {
+     "type": "job_function",
+     "term": "Data Engineer",
+     "metric": "people_count_growth_1y"
+    }
+   },
+   "value": "g",
+   "strong": "value >= 10",
+   "strong_label": "up 10% or more"
+  },
+  {
+   "key": "aws_share",
+   "label": "AWS share of cloud",
+   "group": "fit",
+   "format": "pct",
+   "why": "The product is sold through the AWS marketplace.",
+   "icp_line": "AWS is the main sales channel",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "AWS posts divided by AWS, Azure and GCP posts",
+   "inputs": {
+    "aws": {
+     "type": "technology",
+     "term": "aws",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    },
+    "other": {
+     "type": "advanced_query",
+     "term": "technology IN ('azure','gcp')",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "aws / (aws + other) if aws + other >= 5 else None",
+   "strong": "value >= 0.5",
+   "strong_label": "50% or more"
+  },
+  {
+   "key": "orchestration",
+   "label": "Airflow in use",
+   "group": "fit",
+   "format": "int",
+   "why": "Hand-built Airflow jobs are the pain the product removes.",
+   "icp_line": "Replaces hand-built pipelines",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Posts naming Airflow",
+   "inputs": {
+    "n": {
+     "type": "technology",
+     "term": "airflow",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong": "value >= 3",
+   "strong_label": "3 or more posts"
+  },
+  {
+   "key": "databricks",
+   "label": "Committed to Databricks",
+   "group": "disqualifier",
+   "format": "int",
+   "why": "There is no Databricks connector, so a heavy commitment ends the deal.",
+   "icp_line": "Does not integrate with Databricks",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "Posts naming Databricks",
+   "inputs": {
+    "n": {
+     "type": "technology",
+     "term": "databricks",
+     "metric": "job_post_count",
+     "since": "2026-01-01"
+    }
+   },
+   "value": "n",
+   "strong_label": "never counts as a match",
+   "fail": "value >= 20",
+   "fail_label": "Databricks: 20+ posts"
+  },
+  {
+   "key": "buyer",
+   "label": "Right size and a real buyer",
+   "group": "disqualifier",
+   "format": "flag",
+   "why": "Below 500 employees there is no data team to sell to. Services firms hire for clients.",
+   "icp_line": "Mid-market and up",
+   "icp_url": "https://www.acme-data.example/",
+   "how": "500 or more employees, and not a services or staffing firm",
+   "inputs": {},
+   "value": "None if employees is None else (employees >= 500 and not is_services)",
+   "strong": "value",
+   "strong_label": "Yes",
+   "fail": "value == False",
+   "fail_label": "Too small or a services firm"
+  }
+ ]
+}

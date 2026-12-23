@@ -1,0 +1,5 @@
+{
+  "name": "lps-account-enrichment-fields",
+  "description": "Enrich an account list for one company with location, employees and tech stack, plus 10 fields chosen from that company's own ICP, including fields that rule accounts out. Send a list, the company and its website. Get a one-box page and a CSV. Run with lps-account-brief, it appears as a box in the brief.",
+  "version": "1.0.1"
+}
